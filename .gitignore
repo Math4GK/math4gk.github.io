@@ -1,0 +1,6 @@
+site/
+
+.*
+!.github
+!.vscode
+!.gitignore
