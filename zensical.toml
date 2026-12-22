@@ -10,7 +10,14 @@ repo_url = "https://github.com/math4gk/math4gk.github.io"
 repo_name = "math4gk/math4gk.github.io"
 # edit_uri = "edit/main/docs/"
 
-nav = [{ "About" = [{ "Getting Started" = "index.md" }] }]
+nav = [
+  { "About" = [
+    { "Getting Started" = "index.md" },
+  ] },
+  { "立体几何" = [
+    "solid-geometry/gram-matrix.md",
+  ] },
+]
 
 # extra_css = ["stylesheets/extra.css"]
 extra_javascript = [
