@@ -3,6 +3,7 @@ window.MathJax = {
         load: ['[tex]/boldsymbol']
     },
     tex: {
+        packages: { '[+]': ['boldsymbol'] },
         inlineMath: [["\\(", "\\)"]],
         displayMath: [["\\[", "\\]"]],
         processEscapes: true,
