@@ -6,8 +6,8 @@ site_author = "Math4GK Team"
 
 copyright = "Copyright &copy; 2026 Math4GK Team"
 
-# repo_url = "https://github.com/user/repo"
-# repo_name = "user/repo"
+repo_url = "https://github.com/math4gk/math4gk.github.io"
+repo_name = "math4gk/math4gk.github.io"
 # edit_uri = "edit/main/docs/"
 
 nav = [{ "About" = [{ "Getting Started" = "index.md" }] }]
