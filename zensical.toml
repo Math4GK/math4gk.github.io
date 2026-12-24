@@ -21,7 +21,7 @@ nav = [
 
 # extra_css = ["stylesheets/extra.css"]
 extra_javascript = [
-  "javascripts/mathjax.js",
+  "static/js/mathjax.js",
   "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
 ]
 
@@ -122,3 +122,12 @@ pymdownx.tabbed.alternate_style = true
 pymdownx.tabbed.combine_header_slug = true
 pymdownx.tasklist.custom_checkbox = true
 pymdownx.tilde = {}
+
+[project.plugins.minify]
+minify_html = true
+minify_js = true
+minify_css = true
+js_files = ["static/js/*.js"]
+css_files = ["static/css/*.css"]
+minify_inline_js = true
+minify_inline_css = true
