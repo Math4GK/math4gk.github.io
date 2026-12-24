@@ -15,7 +15,9 @@ nav = [
     { "Getting Started" = "index.md" },
   ] },
   { "立体几何" = [
-    "solid-geometry/gram-matrix.md",
+    { "空间向量基础" = "solid-geometry/vectors.md" },
+    { "右手直角坐标系" = "solid-geometry/coordinate-system.md" },
+    { "斜坐标系与 Gram 矩阵" = "solid-geometry/gram-matrix.md" },
   ] },
 ]
 
