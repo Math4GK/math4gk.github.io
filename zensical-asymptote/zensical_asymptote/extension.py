@@ -12,10 +12,26 @@ from pymdownx.superfences import (  # pyright: ignore[reportMissingImports]
 
 _CACHE_VERSION = "1"
 _DEFAULT_TIMEOUT = 60
+_ALIGNMENTS = {"left", "center", "right"}
 
 
 class AsymptoteError(SuperFencesException):
     """A build error raised while rendering an Asymptote fence."""
+
+
+def validate_asymptote_options(language, inputs, options, attrs, md):
+    """Validate sizing and alignment options for an Asymptote fence."""
+    del language, attrs, md
+    for key, value in inputs.items():
+        if key == "align":
+            if value not in _ALIGNMENTS:
+                raise AsymptoteError(
+                    "Asymptote align must be 'left', 'center', or 'right'."
+                )
+        else:
+            raise AsymptoteError(f"Unknown Asymptote fence option {key!r}.")
+        options[key] = value
+    return True
 
 
 def _settings() -> tuple[str, Path, int]:
@@ -50,7 +66,15 @@ def _compile_svg(source: str, output_path: Path, binary: str, timeout: int) -> N
             source_path.write_text(source, encoding="utf-8")
             try:
                 subprocess.run(
-                    [binary, "-noV", "-f", "svg", "-o", str(output_stem), str(source_path)],
+                    [
+                        binary,
+                        "-noV",
+                        "-f",
+                        "svg",
+                        "-o",
+                        str(output_stem),
+                        str(source_path),
+                    ],
                     check=True,
                     capture_output=True,
                     text=True,
@@ -85,7 +109,7 @@ def _compile_svg(source: str, output_path: Path, binary: str, timeout: int) -> N
 
 def format_asymptote(source, language, class_name, options, md, **kwargs):
     """Compile an ``asy`` SuperFences block and return its SVG markup."""
-    del language, class_name, options, md, kwargs
+    del language, class_name, md, kwargs
     binary, cache_dir, timeout = _settings()
     try:
         cache_dir.mkdir(parents=True, exist_ok=True)
@@ -105,7 +129,10 @@ def format_asymptote(source, language, class_name, options, md, **kwargs):
         svg = svg_path.read_text(encoding="utf-8")
     except OSError as error:
         raise AsymptoteError(f"Could not read cached SVG: {error}") from error
+    alignment_style = (
+        f' style="text-align: {options["align"]}"' if "align" in options else ""
+    )
     return (
-        '<div class="asymptote-figure" role="img" '
+        f'<div class="asymptote-figure" role="img"{alignment_style} '
         f'aria-label="Asymptote figure">{svg}</div>'
     )

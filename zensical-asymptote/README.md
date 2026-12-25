@@ -22,7 +22,7 @@ Register the `asy` custom fence under `[project.markdown_extensions]` in
 
 ```toml
 pymdownx.superfences.custom_fences = [
-  { name = "asy", class = "asymptote", format = "zensical_asymptote.extension.format_asymptote" },
+  { name = "asy", class = "asymptote", format = "zensical_asymptote.extension.format_asymptote", validator = "zensical_asymptote.extension.validate_asymptote_options" },
 ]
 ```
 
@@ -34,6 +34,19 @@ size(5cm);
 draw((0, 0)--(1, 1), blue);
 ```
 ````
+
+Set SVG dimensions and horizontal alignment on an individual fence:
+
+````markdown
+```asy align="center"
+size(5cm);
+draw((0, 0)--(1, 1), blue);
+```
+````
+
+`width` and `height` accept CSS sizes such as `8cm`, `320px`, or `100%` (and
+`auto`). `align` accepts `left`, `center`, or `right`. All options are optional;
+without them, the SVG keeps its intrinsic size and existing alignment.
 
 The SVG is embedded inline, so no generated image URL or additional static-file
 copy step is needed. Compiled SVGs are cached in
