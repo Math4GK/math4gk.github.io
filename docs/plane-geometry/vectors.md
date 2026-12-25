@@ -10,6 +10,18 @@ $$
 \overrightarrow{AB}=\overrightarrow{CD}.
 $$
 
+虽然起点不同，$\overrightarrow{AB}$ 与 $\overrightarrow{CD}$ 的大小和方向相同，表示同一个向量：
+
+```asy align="center"
+size(8cm);
+pair A = (0, 0), B = (1.5, 0.65), C = (2.4, 0.1), D = C + (B - A);
+draw(A--B, blue+1bp, Arrow(2mm));
+draw(C--D, blue+1bp, Arrow(2mm));
+dot(A); dot(B); dot(C); dot(D);
+```
+
+图中两支蓝色箭头的起点不同，但长度和方向相同，因此表示同一个向量．
+
 模为 $0$ 的向量称为**零向量**，记为 $\boldsymbol{0}$；模为 $1$ 的向量称为**单位向量**．方向相反且模相等的两个向量互为**相反向量**，$\boldsymbol{a}$ 的相反向量记为 $-\boldsymbol{a}$．零向量的方向不确定．
 
 对于平面中的点 $O,A$，向量 $\overrightarrow{OA}$ 称为点 $A$ 相对于原点 $O$ 的**位置向量**．固定原点后，平面中的每个点都对应唯一的位置向量，反之亦然．
@@ -19,6 +31,34 @@ $$
 ## 向量的加法与减法
 
 向量加法可以用**三角形法则**或**平行四边形法则**定义．对于任意平面向量 $\boldsymbol{a},\boldsymbol{b}$，将 $\boldsymbol{b}$ 平移到 $\boldsymbol{a}$ 的终点处，则从 $\boldsymbol{a}$ 的起点指向平移后 $\boldsymbol{b}$ 的终点的向量就是 $\boldsymbol{a}+\boldsymbol{b}$．
+
+三角形法则将两个向量首尾相接，和向量从第一个向量的起点指向第二个向量的终点：
+
+```asy align="center"
+size(7cm);
+pair O = (0, 0), A = (2, 0), B = (2.8, 1.3);
+draw(O--A, blue+1bp, Arrow(2mm));
+draw(A--B, red+1bp, Arrow(2mm));
+draw(O--B, darkgreen+1bp, Arrow(2mm));
+dot(O); dot(A); dot(B);
+```
+
+图中蓝色箭头表示第一个向量，红色箭头表示首尾相接的第二个向量；深绿色箭头从第一个向量的起点指向第二个向量的终点，表示它们的和．
+
+平行四边形法则则将两个向量平移到共同起点，平行四边形的对角线表示它们的和：
+
+```asy align="center"
+size(7cm);
+pair O = (0, 0), A = (2, 0), B = (0.7, 1.3), C = A + B;
+draw(O--A, blue+1bp, Arrow(2mm));
+draw(O--B, red+1bp, Arrow(2mm));
+draw(A--C, dashed+gray);
+draw(B--C, dashed+gray);
+draw(O--C, darkgreen+1bp, Arrow(2mm));
+dot(O); dot(A); dot(B); dot(C);
+```
+
+图中蓝色和红色箭头表示共同起点处的两个向量，灰色虚线补出平行四边形，深绿色对角线箭头表示这两个向量的和．
 
 向量加法满足交换律和结合律：
 
