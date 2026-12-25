@@ -17,6 +17,9 @@ nav = [
   { "函数" = [
     { "映射" = "function/mapping.md" },
   ] },
+  { "平面几何" = [
+    { "平面向量" = "plane-geometry/vectors.md" },
+  ] },
   { "立体几何" = [
     { "空间向量基础" = "solid-geometry/vectors.md" },
     { "右手直角坐标系" = "solid-geometry/coordinate-system.md" },
@@ -123,7 +126,7 @@ pymdownx.smartsymbols = {}
 # pymdownx.snippets.base_path = "includes"
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
-  { name = "asy", class = "asymptote", format = "zensical_asymptote.extension.format_asymptote" },
+  { name = "asy", class = "asymptote", format = "zensical_asymptote.extension.format_asymptote", validator = "zensical_asymptote.extension.validate_asymptote_options" },
 ]
 pymdownx.tabbed.alternate_style = true
 pymdownx.tabbed.combine_header_slug = true
