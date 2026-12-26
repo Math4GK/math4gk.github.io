@@ -142,7 +142,7 @@ $$
 几何示意图在正文中直接用 `asy` 围栏代码块书写，由构建插件编译为内嵌 SVG，不引用外部位图．
 
 - 代码围栏写作 `` ``` asy align="center"``，其中 `align="center"` 使图形居中．
-- 如果代码过长，编译时可能触发 timeout，此时可以在对应代码块上使用 `timeout=10` 或更长的参数，例如 `` ``` asy align="center" timeout=10``，单位为秒．
+- 如果代码过长，编译时可能触发 timeout，此时可以在对应代码块上使用 `timeout="10"` 或更长的参数，例如 `` ``` asy align="center" timeout="10"``，单位为秒．
 - 块内先写 `size(...)` 与 `usepackage("amsmath");`，再定义点并绘制；坐标、点变量在绘制和标注中重复使用同一变量．
 - 颜色约定：`blue` 表示第一个向量或已知向量，`red` 表示第二个向量，`darkgreen` 表示和、差、投影等结果，`dashed+gray` 表示辅助线．
 - 向量箭头用 `Arrow(2mm)`，线宽用 `1bp`，需要强调的结果可用 `2bp`；关键点用 `dot(...)` 标出，并用 `label("$A$", A, SW);` 一类语句标注数学标签．
