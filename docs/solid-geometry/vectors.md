@@ -212,3 +212,5 @@ label("$\beta$", (0.3, 1.4));
 标量三重积可以直观理解为平行六面体的（有向）体积，因此其循环不变性较显然．
 
 向量三重积的几何含义可以理解为：把 $\boldsymbol a$ 在 $\boldsymbol b,\boldsymbol c$ 平面内的投影在平面内旋转 $90^\circ$，并乘上 $\boldsymbol b,\boldsymbol c$ 张成的平行四边形的面积．这个几何解释与等式两侧形式的对应留给读者思考．
+
+上述两个式子也可以利用[空间向量的坐标运算](./coordinate-system.md#vector-coordinate-operations)完成证明．
