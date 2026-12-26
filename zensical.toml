@@ -19,7 +19,8 @@ nav = [
     { "映射" = "function/mapping.md" },
   ] },
   { "平面几何" = [
-    { "平面向量" = "plane-geometry/vectors.md" },
+    { "平面向量基础" = "plane-geometry/vectors.md" },
+    { "平面向量的坐标表示" = "plane-geometry/coordinates.md" },
   ] },
   { "立体几何" = [
     { "空间向量基础" = "solid-geometry/vectors.md" },
