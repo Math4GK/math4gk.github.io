@@ -156,7 +156,7 @@ $$
 
     $$
     \boldsymbol{a}\ne\boldsymbol{0}:\quad
-    \boldsymbol{b} \operatorname{/\!/} \boldsymbol{a}
+    \boldsymbol{b}\parallel\boldsymbol{a}
     \Longleftrightarrow \exists! \lambda\in\mathbb{R},\;
     \boldsymbol{b}=\lambda\boldsymbol{a}.
     $$
