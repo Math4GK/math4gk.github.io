@@ -11,7 +11,7 @@ from pymdownx.superfences import (  # pyright: ignore[reportMissingImports]
 )
 
 _CACHE_VERSION = "1"
-_DEFAULT_TIMEOUT = 60
+_DEFAULT_TIMEOUT = 5
 _ALIGNMENTS = {"left", "center", "right"}
 
 
@@ -27,6 +27,11 @@ def validate_asymptote_options(language, inputs, options, attrs, md):
             if value not in _ALIGNMENTS:
                 raise AsymptoteError(
                     "Asymptote align must be 'left', 'center', or 'right'."
+                )
+        elif key == "timeout":
+            if not value.isdigit() or int(value) <= 0:
+                raise AsymptoteError(
+                    "Asymptote timeout must be a positive integer."
                 )
         else:
             raise AsymptoteError(f"Unknown Asymptote fence option {key!r}.")
@@ -118,6 +123,7 @@ def format_asymptote(source, language, class_name, options, md, **kwargs):
             f"Could not create SVG cache directory: {error}"
         ) from error
 
+    timeout = int(options.get("timeout", timeout))
     cache_key = hashlib.sha256(
         f"{_CACHE_VERSION}\0{binary}\0{source}".encode()
     ).hexdigest()
