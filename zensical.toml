@@ -108,6 +108,7 @@ toggle.name = "Switch to system preference"
 abbr = {}
 admonition = {}
 attr_list = {}
+sane_lists = {}
 def_list = {}
 footnotes = {}
 md_in_html = {}
