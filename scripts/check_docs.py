@@ -151,9 +151,8 @@ def check_file(path: Path, *, math_page: bool = True) -> list[Issue]:
             if fence_kind == "asy":
                 if 'align="center"' not in fence.group(2):
                     report(number, "figure", 'asy 图示须使用 align="center"')
-                previous = lines[number - 3].strip() if number > 2 else ""
-                if number < 3 or lines[number - 2].strip() or not previous.endswith("："):
-                    report(number, "figure", "图前说明须以中文冒号结尾")
+                if number > 1 and lines[number - 2].strip():
+                    report(number, "figure", "图示代码块前须有空行")
             continue
 
         if stripped == "$$":
