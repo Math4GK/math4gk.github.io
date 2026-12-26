@@ -70,6 +70,27 @@ class CheckDocsTests(unittest.TestCase):
         text = '# 示例\n\n## 定义 { #anchor }\n\n引用[^1]．\n\n[^1]: 注释．\n'
         self.assertEqual(self.check(text), [])
 
+    def test_validates_cross_page_and_same_page_heading_anchors(self) -> None:
+        target_text = '# 目标\n\n## 中文标题 { #defined-anchor }\n'
+        valid = (
+            '# 来源\n\n## 标题 { #local-anchor }\n\n'
+            '[跨页](target.md#defined-anchor)与[页内](#local-anchor)．\n'
+        )
+        invalid = (
+            '# 来源\n\n## 标题 { #local-anchor }\n\n'
+            '[错误的跨页锚点](target.md#中文标题)与[错误的页内锚点](#missing)．\n'
+        )
+        with patch.object(Path, 'is_file', return_value=True), patch.object(Path, 'read_text', return_value=target_text):
+            self.assertEqual(self.check(valid), [])
+            issues = [issue for issue in self.check(invalid) if issue == 'link']
+        self.assertEqual(len(issues), 2)
+
+    def test_ignores_anchor_in_fenced_example(self) -> None:
+        target_text = '# 目标\n\n``` markdown\n## 示例 { #example-only }\n```\n'
+        source_text = '# 来源\n\n## 标题\n\n[示例](target.md#example-only)．\n'
+        with patch.object(Path, 'is_file', return_value=True), patch.object(Path, 'read_text', return_value=target_text):
+            self.assertIn('link', self.check(source_text))
+
 
 if __name__ == '__main__':
     unittest.main()

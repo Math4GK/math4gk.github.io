@@ -27,6 +27,7 @@ INLINE_MATH = re.compile(r"(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)")
 HAN = r"[\u3400-\u9fff]"
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
+EXPLICIT_ANCHOR = re.compile(r"\{ #([a-z0-9-]+) \}$")
 
 
 @dataclass(frozen=True)
@@ -59,6 +60,26 @@ def is_math_page(path: Path) -> bool:
     )
 
 
+def heading_anchors(text: str) -> set[str]:
+    """Collect explicit heading anchors, ignoring fenced examples."""
+    anchors: set[str] = set()
+    fence_char = ""
+    fence_length = 0
+    for line in text.splitlines():
+        fence = FENCE.match(line)
+        if fence_char:
+            if fence and fence.group(1)[0] == fence_char and len(fence.group(1)) >= fence_length and not fence.group(2).strip():
+                fence_char = ""
+            continue
+        if fence:
+            fence_char, fence_length = fence.group(1)[0], len(fence.group(1))
+            continue
+        heading = HEADING.match(line)
+        if heading and (anchor := EXPLICIT_ANCHOR.search(heading.group(2))):
+            anchors.add(anchor.group(1))
+    return anchors
+
+
 def check_file(path: Path, *, math_page: bool = True) -> list[Issue]:
     issues: list[Issue] = []
 
@@ -79,6 +100,7 @@ def check_file(path: Path, *, math_page: bool = True) -> list[Issue]:
         report(text.count("\n") + 1, "encoding", "文件末尾须保留换行")
     if not math_page:
         return issues
+    anchor_cache: dict[Path, set[str]] = {path: heading_anchors(text)}
     relative = path.relative_to(DOCS) if path.is_relative_to(DOCS) else Path(path.name)
     if not NAME.fullmatch(path.name) or any(
         not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", part)
@@ -166,7 +188,7 @@ def check_file(path: Path, *, math_page: bool = True) -> list[Issue]:
 
         admonition = ADMONITION.match(line)
         if admonition:
-            base, marker, kind, _ = admonition.groups()
+            base, _marker, kind, _ = admonition.groups()
             base_len = len(base)
             if base_len % 4:
                 report(number, "indent", "提示框缩进须为 4 的倍数")
@@ -234,10 +256,23 @@ def check_file(path: Path, *, math_page: bool = True) -> list[Issue]:
                     report(number, "math-spacing", "行内公式与紧随的中文标点之间不留空格")
                     break
             for link in LINK.finditer(no_code):
-                destination = link.group(1).split("#", 1)[0]
+                destination, separator, fragment = link.group(1).partition("#")
+                target = path if not destination else path.parent / destination
                 if destination.endswith(".md"):
-                    if destination.startswith("/") or not (path.parent / destination).is_file():
+                    if destination.startswith("/") or not target.is_file():
                         report(number, "link", f"站内页面链接须使用有效相对路径：{destination}")
+                        continue
+                elif destination:
+                    continue  # External links and non-Markdown assets are not checked here.
+                if separator:
+                    try:
+                        if target not in anchor_cache:
+                            anchor_cache[target] = heading_anchors(target.read_text(encoding="utf-8"))
+                    except (OSError, UnicodeError) as exc:
+                        report(number, "link", f"无法读取锚点目标：{target}（{exc}）")
+                        continue
+                    if fragment not in anchor_cache[target]:
+                        report(number, "link", f"目标标题缺少显式锚点：{link.group(1)}")
 
     if fence_char:
         report(fence_start, "fence", "代码围栏未闭合")
