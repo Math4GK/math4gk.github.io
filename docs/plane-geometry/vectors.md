@@ -165,7 +165,7 @@ $$
 
 [^2]: 式中 $\exists!$ 表示“存在唯一一个”，形式化地，可以被拆分为两个量词：$\exists! x\,P(x)\;\equiv\;\exists x\bigl(P(x)\land \forall y(P(y)\rightarrow y=x)\bigr)$．
 
-根据这一定理，设非零向量 $\boldsymbol{a}$ 位于直线 $l$ 上，那么对于直线 $l$ 上的任意一个向量 $\boldsymbol{b}$，都存在唯一一个实数 $\lambda$，使 $\boldsymbol{b}=\lambda\boldsymbol{a}$．也就是说，位于同一直线上的向量可以由位于这条直线上的一个非零向量表示．
+根据这一定理，设非零向量 $\boldsymbol{a}$ 位于直线 $l$ 上，那么对于直线 $l$ 上的任意一个向量 $\boldsymbol{b}$，都存在唯一一个实数 $\lambda$，使 $\boldsymbol{b}=\lambda\boldsymbol{a}$．也就是说，位于同一直线上的向量可以由位于这条直线上的一个非零向量表示，该向量被称为这条直线的**方向向量**．
 
 ---
 
@@ -176,3 +176,155 @@ $$
 $$
 \lambda(\mu_1\boldsymbol{a}\pm\mu_2\boldsymbol{b})=\lambda\mu_1\boldsymbol{a}\pm\lambda\mu_2\boldsymbol{b}.
 $$
+
+---
+
+## 数量积
+
+### 向量的夹角
+
+已知两个非零向量 $\boldsymbol{a}$，$\boldsymbol{b}$，$O$ 是平面上的任意一点，作 $\overrightarrow{OA}=\boldsymbol{a}$，$\overrightarrow{OB}=\boldsymbol{b}$，则 $\angle AOB=\theta$（$0\leqslant\theta\leqslant\pi$）叫做向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的夹角，记作 $\langle\boldsymbol{a},\boldsymbol{b}\rangle$．
+
+显然，当 $\theta=0$ 时，$\boldsymbol{a}$ 与 $\boldsymbol{b}$ 同向；当 $\theta=\pi$ 时，$\boldsymbol{a}$ 与 $\boldsymbol{b}$ 反向．
+
+如果 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的夹角是 $\frac{\pi}{2}$，我们说 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 垂直，记作 $\boldsymbol{a}\perp\boldsymbol{b}$．
+
+下图中，$\angle AOB=\theta$ 即向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的夹角：
+
+```asy align="center"
+size(9cm);
+usepackage("amsmath");
+pair O = (0, 0), A = (2, 0), B = (1.3, 1.15);
+draw(O--A, blue+1bp, Arrow(2mm));
+draw(O--B, red+1bp, Arrow(2mm));
+draw(arc(O, 0.55, 0, 42), darkgreen);
+dot(O); dot(A); dot(B);
+label("$O$", O, SW);
+label("$A$", A, SE);
+label("$B$", B, N);
+label("$\boldsymbol{a}$", (O + A)/2, S);
+label("$\boldsymbol{b}$", (O + B)/2, NW);
+label("$\theta$", (0.6, 0.2), darkgreen);
+```
+
+### 数量积的定义
+
+已知两个非零向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$，它们的夹角为 $\theta$，我们把数量 $\left\lvert\boldsymbol{a}\right\rvert\left\lvert\boldsymbol{b}\right\rvert\cos\theta$ 叫做向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的**数量积**（或内积、点乘），记作 $\boldsymbol{a}\cdot\boldsymbol{b}$，即
+
+$$
+\boldsymbol{a}\cdot\boldsymbol{b}
+=\left\lvert\boldsymbol{a}\right\rvert
+\left\lvert\boldsymbol{b}\right\rvert\cos\theta.
+$$
+
+特别地，规定零向量与任一向量的数量积为 $0$．
+
+对比向量的线性运算，我们发现，向量线性运算的结果是一个向量，而两个向量的数量积是一个数量，这个数量的大小与两个向量的长度及其夹角有关．
+
+### 投影向量
+
+设 $\boldsymbol{a}$，$\boldsymbol{b}$ 是两个非零向量，$\overrightarrow{AB}=\boldsymbol{a}$，$\overrightarrow{CD}=\boldsymbol{b}$．过 $\overrightarrow{AB}$ 的起点 $A$ 和终点 $B$，分别作 $\overrightarrow{CD}$ 所在直线的垂线，垂足分别为 $A_1$，$B_1$，得到 $\overrightarrow{A_1B_1}$．我们称上述变换为向量 $\boldsymbol{a}$ 向向量 $\boldsymbol{b}$ 投影，$\overrightarrow{A_1B_1}$ 叫做向量 $\boldsymbol{a}$ 在向量 $\boldsymbol{b}$ 上的**投影向量**．
+
+下图中，虚线为过 $A$，$B$ 分别向 $\overrightarrow{CD}$ 所在直线所作的垂线，绿色箭头即投影向量 $\overrightarrow{A_1B_1}$：
+
+```asy align="center"
+size(10cm);
+usepackage("amsmath");
+pair C = (-0.2, 0), D = (3.0, 0), A = (0.6, 1.4), B = (1.8, 2.0);
+pair A1 = (0.6, 0), B1 = (1.8, 0);
+draw(C--D, red+1bp, Arrow(2mm));
+draw(A--B, blue+1bp, Arrow(2mm));
+draw(A--A1, dashed+gray);
+draw(B--B1, dashed+gray);
+draw(A1--B1, darkgreen+2bp, Arrow(2mm));
+dot(C); dot(D); dot(A); dot(B); dot(A1); dot(B1);
+label("$C$", C, SW); label("$D$", D, SE);
+label("$A$", A, NW); label("$B$", B, N);
+label("$A_1$", A1, SW); label("$B_1$", B1, SE);
+label("$\boldsymbol{a}$", (A + B)/2 + (0.18, 0.1), NW);
+label("$\boldsymbol{b}$", (2.5, 0.28), N);
+label("$\overrightarrow{A_1B_1}$", (1.2, -0.55), S);
+```
+
+### 数量积的性质
+
+由向量数量积的定义，可以得到向量数量积的如下重要性质．
+
+设 $\boldsymbol{a}$，$\boldsymbol{b}$ 是非零向量，它们的夹角是 $\theta$，$\boldsymbol{e}$ 是与 $\boldsymbol{b}$ 方向相同的单位向量，则
+
+（1）$\boldsymbol{a}\cdot\boldsymbol{e}=\boldsymbol{e}\cdot\boldsymbol{a}=\left\lvert\boldsymbol{a}\right\rvert\cos\theta$；
+
+（2）$\boldsymbol{a}\perp\boldsymbol{b}\Longleftrightarrow\boldsymbol{a}\cdot\boldsymbol{b}=0$；
+
+（3）当 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 同向时，$\boldsymbol{a}\cdot\boldsymbol{b}=\left\lvert\boldsymbol{a}\right\rvert\left\lvert\boldsymbol{b}\right\rvert$；当 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 反向时，$\boldsymbol{a}\cdot\boldsymbol{b}=-\left\lvert\boldsymbol{a}\right\rvert\left\lvert\boldsymbol{b}\right\rvert$．特别地，$\boldsymbol{a}\cdot\boldsymbol{a}=\left\lvert\boldsymbol{a}\right\rvert^2$ 或 $\left\lvert\boldsymbol{a}\right\rvert=\sqrt{\boldsymbol{a}\cdot\boldsymbol{a}}$．
+
+此外，由 $\left\lvert\cos\theta\right\rvert\leqslant 1$ 还可以得到
+
+（4）$\left\lvert\boldsymbol{a}\cdot\boldsymbol{b}\right\rvert\leqslant\left\lvert\boldsymbol{a}\right\rvert\left\lvert\boldsymbol{b}\right\rvert$．
+
+!!! question "思考"
+
+    如果 $\boldsymbol{a}\cdot\boldsymbol{b}=0$，是否有 $\boldsymbol{a}=\boldsymbol{0}$，或 $\boldsymbol{b}=\boldsymbol{0}$？
+
+    ??? info "答案"
+
+        不一定，可能是垂直向量．
+
+!!! note "记号"
+
+    $\boldsymbol{a}\cdot\boldsymbol{a}$ 常常记作 $\boldsymbol{a}^2$．
+
+### 数量积的运算律
+
+由向量数量积的定义，可以发现下列运算律成立：
+
+对于向量 $\boldsymbol{a}$，$\boldsymbol{b}$，$\boldsymbol{c}$ 和实数 $\lambda$，有
+
+1. $\boldsymbol{a}\cdot\boldsymbol{b}=\boldsymbol{b}\cdot\boldsymbol{a}$；
+2. $\left(\lambda\boldsymbol{a}\right)\cdot\boldsymbol{b}=\lambda\left(\boldsymbol{a}\cdot\boldsymbol{b}\right)=\boldsymbol{a}\cdot\left(\lambda\boldsymbol{b}\right)$；
+3. $\left(\boldsymbol{a}+\boldsymbol{b}\right)\cdot\boldsymbol{c}=\boldsymbol{a}\cdot\boldsymbol{c}+\boldsymbol{b}\cdot\boldsymbol{c}$．
+
+
+!!! question "思考"
+
+    向量的数量积是否满足结合律 $\boldsymbol{a}\cdot(\boldsymbol{b}\cdot\boldsymbol{c})=(\boldsymbol{a}\cdot\boldsymbol{b})\cdot\boldsymbol{c}$？
+
+    ??? info "答案"
+        不满足结合律．
+
+        容易举出一个反例：只需取 $\boldsymbol{a}$ 与 $\boldsymbol{c}$ 具有不同方向．
+
+---
+
+## 平面向量基本定理
+
+!!! note "平面向量基本定理"
+
+    如果 $\boldsymbol{e}_1$，$\boldsymbol{e}_2$ 是同一平面内的两个不共线向量，那么对于这一平面内的任一向量 $\boldsymbol{a}$，有且只有一对实数 $\lambda_1$，$\lambda_2$，使
+
+    $$
+    \boldsymbol{a}=\lambda_1\boldsymbol{e}_1+\lambda_2\boldsymbol{e}_2.
+    $$
+
+若 $\boldsymbol{e}_1$，$\boldsymbol{e}_2$ 不共线，我们把 $\left\{\boldsymbol{e}_1,\boldsymbol{e}_2\right\}$ 叫做表示这一平面内所有向量的一个**基底**．
+
+下图中，向量 $\boldsymbol{a}$ 可以表示为 $\boldsymbol{e}_1$ 与 $\boldsymbol{e}_2$ 的线性组合 $\boldsymbol{a}=\lambda_1\boldsymbol{e}_1+\lambda_2\boldsymbol{e}_2$：
+
+```asy align="center"
+size(10cm);
+usepackage("amsmath");
+pair O = (0, 0), E1 = (2, 0), E2 = (0.8, 1.3);
+pair P = (1.8, 0), Q = (0.56, 0.91), A = P + Q;
+draw(O--E1, blue+1bp, Arrow(2mm));
+draw(O--E2, red+1bp, Arrow(2mm));
+draw(P--A, dashed+gray);
+draw(Q--A, dashed+gray);
+draw(O--A, darkgreen+1bp, Arrow(2mm));
+dot(O); dot(E1); dot(E2); dot(A);
+label("$O$", O, SW);
+label("$\boldsymbol{e}_1$", E1, SE);
+label("$\boldsymbol{e}_2$", E2, NW);
+label("$\boldsymbol{a}$", (O + A)/2, NW);
+```
+
+由平面向量基本定理可知，任一向量都可以由同一个基底唯一表示，这为我们研究问题带来了极大的方便．
