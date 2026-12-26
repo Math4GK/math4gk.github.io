@@ -4,14 +4,14 @@
 
 既有大小又有方向的量称为**向量**，也称为**矢量**；只有大小、没有方向的量称为**数量**．
 
-已知起点 $A$ 和终点 $B$ 的向量可以表示为 $\overrightarrow{AB}$。
+已知起点 $A$ 和终点 $B$ 的向量可以表示为 $\overrightarrow{AB}$．
 
 向量也可以用粗体字母 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c},\cdots$ 表示，其长度记作 $\left\lvert\boldsymbol{a}\right\rvert$；手写时，向量 $\boldsymbol{a}$ 也常写成 $\overrightarrow{a}$．
 
 !!! note "有向线段的定义"
 
     在线段 $AB$ 的两个端点中规定一个顺序，以 $A$ 为起点、$B$ 为终点，就说线段 $AB$ 具有方向，这样的线段称为**有向线段**，记作 $\overrightarrow{AB}$，并在终点处画上箭头表示它的方向．
-    
+
     有向线段包含**起点、方向、长度**三个要素，知道了起点、方向和长度，它的终点就唯一确定；线段 $AB$ 的长度也叫做有向线段 $\overrightarrow{AB}$ 的长度，记作 $\left\lvert\overrightarrow{AB}\right\rvert$．
 
 !!! note "向量的长度"
@@ -28,7 +28,7 @@
 
 下图中两支蓝色箭头的起点不同，但长度和方向相同，因此表示同一个向量：
 
-```asy align="center"
+``` asy align="center"
 size(8cm);
 usepackage("amsmath");
 pair A = (0, 0), B = (1.5, 0.65), C = (2.4, 0.1), D = C + (B - A);
@@ -46,8 +46,6 @@ label("$C$", C, SW); label("$D$", D, SE);
 !!! note "平行向量的定义"
 
     方向相同或相反的非零向量称为**平行向量**，向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 平行记作 $\boldsymbol{a}\parallel\boldsymbol{b}$[^1]．我们规定：零向量与任意向量平行，即对于任意向量 $\boldsymbol{a}$，都有 $\boldsymbol{0}\parallel\boldsymbol{a}$．
-
-[^1]: 这里的平行符号按照中国习惯为斜杠 $\operatorname{/\!/}$，国际标准为竖杠 $\mathbin{\|}$．
 
 !!! note "共线向量"
 
@@ -67,7 +65,7 @@ label("$C$", C, SW); label("$D$", D, SE);
 
 三角形法则将两个向量首尾相接，和向量从第一个向量的起点指向第二个向量的终点：
 
-```asy align="center"
+``` asy align="center"
 size(12cm);
 usepackage("amsmath");
 pair O = (0, 0), A = (2, 0), B = (2.8, 1.3);
@@ -82,7 +80,7 @@ label("$\boldsymbol{a}+\boldsymbol{b}$", (B + O)/2, NW);
 
 平行四边形法则则将两个向量平移到共同起点，平行四边形的对角线表示它们的和：
 
-```asy align="center"
+``` asy align="center"
 size(12cm);
 usepackage("amsmath");
 pair O = (0, 0), A = (2, 0), B = (0.7, 1.3), C = A + B;
@@ -110,7 +108,7 @@ label("$\boldsymbol{a}+\boldsymbol{b}$", (B + A)/2, SE);
 !!! note "相反向量的定义"
 
     与向量 $\boldsymbol{a}$ 长度相等、方向相反的向量称为 $\boldsymbol{a}$ 的**相反向量**，记作 $-\boldsymbol{a}$．例如，$\overrightarrow{BA}=-\overrightarrow{AB}$．零向量的相反向量仍是零向量，即 $-\boldsymbol{0}=\boldsymbol{0}$．
-    
+
     显然，$\boldsymbol{a}+\left(-\boldsymbol{a}\right)=\boldsymbol{0}$．
 
 !!! note "向量减法的定义"
@@ -125,7 +123,7 @@ label("$\boldsymbol{a}+\boldsymbol{b}$", (B + A)/2, SE);
 
 在实际计算中，也常使用**三角形法则**描述．两个向量的起点相同时，差向量从减向量的终点指向被减向量的终点：
 
-```asy align="center"
+``` asy align="center"
 size(12cm);
 usepackage("amsmath");
 pair O = (0, 0), A = (2, 0), B = (2.8, 1.3);
@@ -197,15 +195,13 @@ label("$\boldsymbol{a}-\boldsymbol{b}$", (B + A)/2, SE);
     \boldsymbol{b}=\lambda\boldsymbol{a}.
     $$
 
-[^2]: 式中 $\exists!$ 表示“存在唯一一个”，形式化地，可以被拆分为两个量词：$\exists! x\,P(x)\;\equiv\;\exists x\bigl(P(x)\land \forall y(P(y)\rightarrow y=x)\bigr)$．
-
 !!! note "方向向量的定义"
 
     设非零向量 $\boldsymbol{a}$ 与直线 $l$ 平行．由共线向量定理，对于与 $l$ 平行的任意向量 $\boldsymbol{b}$，都存在唯一一个实数 $\lambda$，使 $\boldsymbol{b}=\lambda\boldsymbol{a}$．也就是说，与同一直线平行的所有向量都可以由其中一个非零向量表示，这个非零向量称为该直线的**方向向量**．
 
 !!! note "向量线性运算的定义"
 
-    向量的加、减、数乘运算统称为向量的线性运算．向量线性运算的结果仍是向量．
+    向量的加、减、数乘运算统称为**向量的线性运算**．向量线性运算的结果仍是向量．
 
 !!! note "向量线性运算的性质"
 
@@ -223,17 +219,17 @@ label("$\boldsymbol{a}-\boldsymbol{b}$", (B + A)/2, SE);
 
 !!! note "向量夹角的定义"
 
-    已知两个非零向量 $\boldsymbol{a}$，$\boldsymbol{b}$，$O$ 是平面上的任意一点，作 $\overrightarrow{OA}=\boldsymbol{a}$，$\overrightarrow{OB}=\boldsymbol{b}$，则 $\angle AOB=\theta$（$0\leqslant\theta\leqslant\pi$）叫做向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的夹角，记作 $\langle\boldsymbol{a},\boldsymbol{b}\rangle$．
+    已知两个非零向量 $\boldsymbol{a}$，$\boldsymbol{b}$，$O$ 是平面上的任意一点，作 $\overrightarrow{OA}=\boldsymbol{a}$，$\overrightarrow{OB}=\boldsymbol{b}$，则 $\angle AOB=\theta$（$0\leqslant\theta\leqslant\pi$）叫做向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的**夹角**，记作 $\langle\boldsymbol{a},\boldsymbol{b}\rangle$．
 
     显然，当 $\theta=0$ 时，$\boldsymbol{a}$ 与 $\boldsymbol{b}$ 同向；当 $\theta=\pi$ 时，$\boldsymbol{a}$ 与 $\boldsymbol{b}$ 反向．
 
 !!! note "向量垂直的定义"
 
-    如果 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的夹角是 $\frac{\pi}{2}$，我们说 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 垂直，记作 $\boldsymbol{a}\perp\boldsymbol{b}$．
+    如果 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的夹角是 $\frac{\pi}{2}$，我们说 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ **垂直**，记作 $\boldsymbol{a}\perp\boldsymbol{b}$．
 
 下图中，$\angle AOB=\theta$ 即向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的夹角：
 
-```asy align="center"
+``` asy align="center"
 size(9cm);
 usepackage("amsmath");
 pair O = (0, 0), A = (2, 0), B = (1.3, 1.15);
@@ -273,7 +269,7 @@ label("$\theta$", (0.6, 0.2), darkgreen);
 
 下图中，虚线为过 $A$，$B$ 分别向 $\overrightarrow{CD}$ 所在直线所作的垂线，绿色箭头即投影向量 $\overrightarrow{A_1B_1}$：
 
-```asy align="center"
+``` asy align="center"
 size(10cm);
 usepackage("amsmath");
 pair C = (-0.2, 0), D = (3.0, 0), A = (0.6, 1.4), B = (1.8, 2.0);
@@ -315,11 +311,9 @@ label("$\overrightarrow{A_1B_1}$", (1.2, -0.55), S);
 
     2. $\boldsymbol{a}\perp\boldsymbol{b}\Longleftrightarrow\boldsymbol{a}\cdot\boldsymbol{b}=0$；
 
-    3. 当 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 同向时，$\boldsymbol{a}\cdot\boldsymbol{b}=\left\lvert\boldsymbol{a}\right\rvert\left\lvert\boldsymbol{b}\right\rvert$；当 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 反向时，$\boldsymbol{a}\cdot\boldsymbol{b}=-\left\lvert\boldsymbol{a}\right\rvert\left\lvert\boldsymbol{b}\right\rvert$．特别地，$\boldsymbol{a}\cdot\boldsymbol{a}=\left\lvert\boldsymbol{a}\right\rvert^2$ 或 $\left\lvert\boldsymbol{a}\right\rvert=\sqrt{\boldsymbol{a}\cdot\boldsymbol{a}}$．
+    3. 当 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 同向时，$\boldsymbol{a}\cdot\boldsymbol{b}=\left\lvert\boldsymbol{a}\right\rvert\left\lvert\boldsymbol{b}\right\rvert$；当 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 反向时，$\boldsymbol{a}\cdot\boldsymbol{b}=-\left\lvert\boldsymbol{a}\right\rvert\left\lvert\boldsymbol{b}\right\rvert$．特别地，$\boldsymbol{a}\cdot\boldsymbol{a}=\left\lvert\boldsymbol{a}\right\rvert^2$ 或 $\left\lvert\boldsymbol{a}\right\rvert=\sqrt{\boldsymbol{a}\cdot\boldsymbol{a}}$；
 
-    此外，由 $\left\lvert\cos\theta\right\rvert\leqslant 1$ 还可以得到
-
-    4. $\left\lvert\boldsymbol{a}\cdot\boldsymbol{b}\right\rvert\leqslant\left\lvert\boldsymbol{a}\right\rvert\left\lvert\boldsymbol{b}\right\rvert$，当且仅当 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 共线时取等号．
+    4. 由 $\left\lvert\cos\theta\right\rvert\leqslant 1$ 可得 $\left\lvert\boldsymbol{a}\cdot\boldsymbol{b}\right\rvert\leqslant\left\lvert\boldsymbol{a}\right\rvert\left\lvert\boldsymbol{b}\right\rvert$，当且仅当 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 共线时取等号．
 
 !!! question "思考"
 
@@ -345,7 +339,7 @@ label("$\overrightarrow{A_1B_1}$", (1.2, -0.55), S);
 
 !!! question "思考"
 
-    向量的数量积是否满足结合律 $\boldsymbol{a}\cdot(\boldsymbol{b}\cdot\boldsymbol{c})=(\boldsymbol{a}\cdot\boldsymbol{b})\cdot\boldsymbol{c}$？
+    向量的数量积是否满足结合律 $\boldsymbol{a}\cdot\left(\boldsymbol{b}\cdot\boldsymbol{c}\right)=\left(\boldsymbol{a}\cdot\boldsymbol{b}\right)\cdot\boldsymbol{c}$？
 
     ??? info "答案"
 
@@ -368,12 +362,12 @@ label("$\overrightarrow{A_1B_1}$", (1.2, -0.55), S);
 !!! note "基底的定义"
 
     若 $\boldsymbol{e}_1$，$\boldsymbol{e}_2$ 不共线，我们把 $\left\{\boldsymbol{e}_1,\boldsymbol{e}_2\right\}$ 叫做表示这一平面内所有向量的一个**基底**，其中 $\boldsymbol{e}_1$，$\boldsymbol{e}_2$ 称为**基向量**．
-    
+
     同一平面内任意两个不共线的向量都可以作为基底．
 
 下图中，向量 $\boldsymbol{a}$ 可以表示为 $\boldsymbol{e}_1$ 与 $\boldsymbol{e}_2$ 的线性组合 $\boldsymbol{a}=\lambda_1\boldsymbol{e}_1+\lambda_2\boldsymbol{e}_2$：
 
-```asy align="center"
+``` asy align="center"
 size(10cm);
 usepackage("amsmath");
 pair O = (0, 0), E1 = (2, 0), E2 = (0.8, 1.3);
@@ -391,3 +385,6 @@ label("$\boldsymbol{a}$", (O + A)/2, NW);
 ```
 
 由平面向量基本定理可知，任一向量都可以由同一个基底唯一表示，这为我们研究问题带来了极大的方便．
+
+[^1]: 这里的平行符号按照中国习惯为斜杠 $\operatorname{/\!/}$，国际标准为竖杠 $\mathbin{\|}$．
+[^2]: 式中 $\exists!$ 表示“存在唯一一个”，形式化地，可以被拆分为两个量词：$\exists! x\,P(x)\;\equiv\;\exists x\bigl(P(x)\land \forall y(P(y)\rightarrow y=x)\bigr)$．
