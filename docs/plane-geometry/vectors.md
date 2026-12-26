@@ -211,6 +211,53 @@ label("$\boldsymbol{a}-\boldsymbol{b}$", (B + A)/2, SE);
     \lambda(\mu_1\boldsymbol{a}\pm\mu_2\boldsymbol{b})=\lambda\mu_1\boldsymbol{a}\pm\lambda\mu_2\boldsymbol{b}.
     $$
 
+### 定比分点公式 { #section-formula }
+
+共线向量定理也可以用点的位置关系表述：
+
+!!! note "定比分点公式"
+
+    设 $A$，$B$ 是平面内不同的两点，$P$ 在直线 $AB$ 上，根据共线向量定理，存在唯一的实数 $t$，使
+
+    $$
+    \overrightarrow{AP}=t\overrightarrow{AB}.
+    $$
+
+    对平面内任意一点 $O$，这也等价于
+
+    $$
+    \overrightarrow{OP}
+    =\left(1-t\right)\overrightarrow{OA}
+    +t\overrightarrow{OB}.
+    $$
+
+    特殊地，当 $P$ 是线段 $AB$ 的中点 $M$ 时，$t=\frac{1}{2}$，从而
+
+    $$
+    \overrightarrow{OM}
+    =\frac{1}{2}\left(\overrightarrow{OA}+\overrightarrow{OB}\right);
+    $$
+
+    一般来说，当 $P$ 在直线 $AB$ 上且 $\overrightarrow{AP}=\lambda\overrightarrow{PB}$ 时，$t=\frac{\lambda}{1+\lambda}$，从而
+
+    $$
+    \overrightarrow{OP}
+    =\frac{\lambda}{1+\lambda}\overrightarrow{OA}
+    +\frac{1}{1+\lambda}\overrightarrow{OB},
+    $$
+
+    这个式子通常被称为**定比分点公式**．
+
+根据定比分点公式，立即得到一个推论：
+
+!!! note "三点共线的判定"
+
+    设 $A$，$B$，$C$ 是平面内不同的三点，则 $A$，$B$，$C$ 共线的充要条件是存在不全为零的实数 $a,b,c$，使得 $a+b+c=0$ 且
+
+    $$
+    a\overrightarrow{OA}+b\overrightarrow{OB}+c\overrightarrow{OC}=\boldsymbol{0}.
+    $$
+
 ---
 
 ## 数量积
@@ -327,19 +374,34 @@ label("$\overrightarrow{A_1B_1}$", (1.2, -0.55), S);
 
     $\boldsymbol{a}\cdot\boldsymbol{a}$ 常常记作 $\boldsymbol{a}^2$．
 
-### 数量积的运算律
+### 数量积的运算律 { #dot-product-laws }
 
 !!! note "数量积的运算律"
 
     对于向量 $\boldsymbol{a}$，$\boldsymbol{b}$，$\boldsymbol{c}$ 和实数 $\lambda$，有
 
-    1. $\boldsymbol{a}\cdot\boldsymbol{b}=\boldsymbol{b}\cdot\boldsymbol{a}$；
-    2. $\left(\lambda\boldsymbol{a}\right)\cdot\boldsymbol{b}=\lambda\left(\boldsymbol{a}\cdot\boldsymbol{b}\right)=\boldsymbol{a}\cdot\left(\lambda\boldsymbol{b}\right)$；
-    3. $\left(\boldsymbol{a}+\boldsymbol{b}\right)\cdot\boldsymbol{c}=\boldsymbol{a}\cdot\boldsymbol{c}+\boldsymbol{b}\cdot\boldsymbol{c}$．
+    1. 交换律：
+
+        $$
+        \boldsymbol{a}\cdot\boldsymbol{b}=\boldsymbol{b}\cdot\boldsymbol{a};
+        $$
+
+    2. 对数乘的结合律：
+
+        $$
+        \left(\lambda\boldsymbol{a}\right)\cdot\boldsymbol{b}=\lambda\left(\boldsymbol{a}\cdot\boldsymbol{b}\right)=\boldsymbol{a}\cdot\left(\lambda\boldsymbol{b}\right);
+        $$
+
+    3. 对向量加法的分配律：
+
+        $$
+        \left(\boldsymbol{a}+\boldsymbol{b}\right)\cdot\boldsymbol{c}=\boldsymbol{a}\cdot\boldsymbol{c}+\boldsymbol{b}\cdot\boldsymbol{c}; \\
+        \boldsymbol{a}\cdot\left(\boldsymbol{b}+\boldsymbol{c}\right)=\boldsymbol{a}\cdot\boldsymbol{b}+\boldsymbol{a}\cdot\boldsymbol{c}.
+        $$
 
 !!! question "思考"
 
-    向量的数量积是否满足结合律 $\boldsymbol{a}\cdot\left(\boldsymbol{b}\cdot\boldsymbol{c}\right)=\left(\boldsymbol{a}\cdot\boldsymbol{b}\right)\cdot\boldsymbol{c}$？
+    向量的数量积之间是否满足结合律 $\boldsymbol{a}\cdot\left(\boldsymbol{b}\cdot\boldsymbol{c}\right)=\left(\boldsymbol{a}\cdot\boldsymbol{b}\right)\cdot\boldsymbol{c}$？
 
     ??? info "答案"
 
