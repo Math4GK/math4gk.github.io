@@ -1,5 +1,8 @@
 site/
+__pycache__/
+*.py[cod]
 
 .*
+!.vscode
 !.github
 !.gitignore

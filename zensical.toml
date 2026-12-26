@@ -13,6 +13,7 @@ repo_name = "math4gk/math4gk.github.io"
 nav = [
   { "About" = [
     { "Getting Started" = "index.md" },
+    { "文档编写规范" = "about/documentation-standards.md" },
   ] },
   { "函数" = [
     { "映射" = "function/mapping.md" },
