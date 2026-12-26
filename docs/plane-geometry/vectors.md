@@ -29,7 +29,9 @@ label("$C$", C, SW); label("$D$", D, SE);
 
 模为 $0$ 的向量称为**零向量**，记为 $\boldsymbol{0}$；长度等于 $1$ 个单位长度的向量称为**单位向量**．零向量的方向不确定．
 
-方向相同或相反的非零向量称为**平行向量**，向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 平行记作 $\boldsymbol{a}\parallel\boldsymbol{b}$．我们规定：零向量与任意向量平行，即对于任意向量 $\boldsymbol{a}$，都有 $\boldsymbol{0}\parallel\boldsymbol{a}$．
+方向相同或相反的非零向量称为**平行向量**，向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 平行记作 $\boldsymbol{a}\parallel\boldsymbol{b}$[^1]．我们规定：零向量与任意向量平行，即对于任意向量 $\boldsymbol{a}$，都有 $\boldsymbol{0}\parallel\boldsymbol{a}$．
+
+[^1]: 这里的平行符号按照中国习惯为斜杠 $\operatorname{/\!/}$，国际标准为竖杠 $\mathbin{\|}$．
 
 任取一条与 $\boldsymbol{a}$ 所在直线平行的直线 $l$，在 $l$ 上任取一点 $O$，可分别作出 $\overrightarrow{OA}=\boldsymbol{a}$，$\overrightarrow{OB}=\boldsymbol{b}$，$\overrightarrow{OC}=\boldsymbol{c}$，即任一组平行向量都可以平移到同一条直线上，因此平行向量也叫做**共线向量**．
 
@@ -152,7 +154,7 @@ $$
 
     向量 $\boldsymbol{a}$（$\boldsymbol{a}\ne\boldsymbol{0}$）与 $\boldsymbol{b}$ 共线的充要条件是：存在唯一一个实数 $\lambda$，使 $\boldsymbol{b}=\lambda\boldsymbol{a}$．
 
-    用式子[^1]表示，即
+    用式子[^2]表示，即
 
     $$
     \boldsymbol{a}\ne\boldsymbol{0}:\quad
@@ -161,7 +163,7 @@ $$
     \boldsymbol{b}=\lambda\boldsymbol{a}.
     $$
 
-[^1]: 式中 $\exists!$ 表示“存在唯一一个”，形式化地，可以被拆分为两个量词：$\exists! x\,P(x)\;\equiv\;\exists x\bigl(P(x)\land \forall y(P(y)\rightarrow y=x)\bigr)$．
+[^2]: 式中 $\exists!$ 表示“存在唯一一个”，形式化地，可以被拆分为两个量词：$\exists! x\,P(x)\;\equiv\;\exists x\bigl(P(x)\land \forall y(P(y)\rightarrow y=x)\bigr)$．
 
 根据这一定理，设非零向量 $\boldsymbol{a}$ 位于直线 $l$ 上，那么对于直线 $l$ 上的任意一个向量 $\boldsymbol{b}$，都存在唯一一个实数 $\lambda$，使 $\boldsymbol{b}=\lambda\boldsymbol{a}$．也就是说，位于同一直线上的向量可以由位于这条直线上的一个非零向量表示．
 
