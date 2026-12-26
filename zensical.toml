@@ -14,6 +14,7 @@ nav = [
   { "About" = [
     { "Getting Started" = "index.md" },
     { "文档编写规范" = "about/documentation-standards.md" },
+    { "Git Commit 规范" = "about/git-commit-standards.md" },
   ] },
   { "函数" = [
     { "映射" = "function/mapping.md" },
