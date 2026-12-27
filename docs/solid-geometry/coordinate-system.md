@@ -67,6 +67,7 @@ $$
 下图用绿色箭头依次表示 $x\boldsymbol{i}$、$y\boldsymbol{j}$、$z\boldsymbol{k}$，蓝色箭头表示它们的和 $\overrightarrow{OP}$；图示取三个坐标均为正的情形：
 
 ``` asy align="center" timeout="20"
+settings.render = 4;
 import three;
 size(12cm);
 usepackage("amsmath");
@@ -287,6 +288,7 @@ $$
 下图中，蓝色线段连接等腰四面体的四个顶点，浅灰色线段为容纳它的长方体；棱 $AC$ 用蓝色虚线标出，以便与外框区分．当 $p=q=r$ 时，外框成为正方体，内部的四面体成为正四面体：
 
 ``` asy align="center" timeout="20"
+settings.render = 4;
 import three;
 size(12cm);
 usepackage("amsmath");
